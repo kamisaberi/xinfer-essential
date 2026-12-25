@@ -265,6 +265,12 @@ add_xinfer_plugin(plugin_watermark_verifier src/plugins/watermark_verifier_plugi
 add_xinfer_plugin(plugin_thermal_governor src/plugins/thermal_governor_plugin.cpp)
 add_xinfer_plugin(plugin_multi_npu_sharder src/plugins/multi_npu_sharder_plugin.cpp)
 
+
+
+find_package(OpenSSL REQUIRED)
+target_link_libraries(plugin_model_decryptor PRIVATE OpenSSL::Crypto)
+target_link_libraries(plugin_watermark_verifier PRIVATE OpenSSL::Crypto)
+
 if(XINFER_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
